@@ -82,11 +82,11 @@ await page.getByPlaceholder('Select an item').click();
 const item = page.getByText("Item 20");
 await item.scrollIntoViewIfNeeded();
 await item.click();
-const LaptopLink=page.getByText('Apple');
-const[tab1]=await Promise.all([page.waitForEvent('popup'), LaptopLink.click()]);
-await tab1.waitForLoadState();
+// /const LaptopLink=page.getByText('Apple');
+// const[tab1]=await Promise.all([page.waitForEvent('popup'), LaptopLink.click()]);
+// await tab1.waitForLoadState();
 
-await page.goBack();
-await page.locator('#singleFileInput').setInputFiles('Downloads\Updated Resume_Sai sudeepthi_2026 (1).docx');
+//await page.goBack();
+//await page.locator('#singleFileInput').setInputFiles('Downloads\Updated Resume_Sai sudeepthi_2026 (1).docx');
 await page.pause();
 })
