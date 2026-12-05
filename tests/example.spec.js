@@ -85,7 +85,7 @@ await item.click();
 const LaptopLink=page.getByText('Apple');
 const[tab1]=await Promise.all([page.waitForEvent('popup'), LaptopLink.click()]);
 await tab1.waitForLoadState();
-await tab1.close();
+
 await page.goBack();
 await page.locator('#singleFileInput').setInputFiles('Downloads\Updated Resume_Sai sudeepthi_2026 (1).docx');
 await page.pause();
