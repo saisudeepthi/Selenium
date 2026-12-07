@@ -82,11 +82,27 @@ await page.getByPlaceholder('Select an item').click();
 const item = page.getByText("Item 20");
 await item.scrollIntoViewIfNeeded();
 await item.click();
-// /const LaptopLink=page.getByText('Apple');
-// const[tab1]=await Promise.all([page.waitForEvent('popup'), LaptopLink.click()]);
-// await tab1.waitForLoadState();
+const LaptopLink=page.getByText('Apple');
+//await LaptopLink.click();
+const[tab1]=await Promise.all([page.waitForLoadState('networkidle'), LaptopLink.click()]);
 
-//await page.goBack();
-//await page.locator('#singleFileInput').setInputFiles('Downloads\Updated Resume_Sai sudeepthi_2026 (1).docx');
+await page.goBack();
+await expect(page.locator('#singleFileInput')).toBeVisible();
+await page.locator('#singleFileInput').setInputFiles('D:/Updated Resume_Sai sudeepthi_2026 (1).docx');
+await page.locator('#multipleFilesInput').setInputFiles('D:/Updated Resume_Sai sudeepthi_2026 (1).docx');
+
+const rows= page.locator('[name="BookTable"]');
+const count= await rows.count();
+for(let i=0;i<count;i++)
+{
+const row=rows.nth(i);
+const book=await row.locator("td").nth(0).textContent();
+if(book==="Master In Selenium")
+{
+  const data = await row.locator("td").allTextContents();
+        console.log(data);
+        break;
+}
+}
 await page.pause();
 })
